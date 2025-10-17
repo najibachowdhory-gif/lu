@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday — My Dearest</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#24124f;--bg2:#6b2fb0;--bg3:#3a0ca3;}
+body{margin:0;font-family:"Press Start 2P", monospace;background: linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));color:#fff;overflow:hidden;}
+.center{position:relative;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;}
+.cursor{font-size:16px;color:#fff;animation:blink .9s steps(1) infinite;margin-left:2px;}
+@keyframes blink{0%,45%{opacity:1}45.01%,100%{opacity:0}}
+.typewriter-glow{animation: glow 2s ease-in-out infinite alternate;}
+@keyframes glow{from{text-shadow:0 0 5px #fff,0 0 10px #8e24aa,0 0 20px #42a5f5} to{text-shadow:0 0 2px #fff,0 0 5px #8e24aa,0 0 10px #42a5f5}}
+#enterBtn{border:2px solid rgba(255,255,255,0.95);background:transparent;color:#fff;padding:10px 18px;cursor:pointer;font-size:11px;font-family:"Press Start 2P";transition:transform .12s, background .12s;}
+#enterBtn:hover{transform: translateY(-3px); background: rgba(255,255,255,0.06)}
+.cake{position:relative; z-index:3;margin-top:6px;}
+.tier{margin:6px auto;border:3px solid rgba(255,255,255,0.95);border-radius:3px;box-shadow: inset 0 -4px 0 rgba(0,0,0,0.18);}
+.tier.bottom{ width:260px; height:60px; background:#ff3f63; }
+.tier.middle{ width:190px; height:48px; background:#ff6b8b; }
+.tier.top{ width:120px; height:36px; position:relative; background:#ff95b3; }
+.candle{ position:absolute; width:8px; height:20px; border-radius:1px; top:-20px; border:1px solid rgba(255,255,255,0.95); background:#ffd; }
+.flame{ width:6px; height:10px; position:absolute; top:-10px; left:1px; border-radius:2px; background: radial-gradient(circle at 30% 30%, #fff 8%, #ffd54d 40%, #ff6f00 60%); box-shadow:0 0 8px rgba(255,190,60,0.95); animation: flameF 0.64s infinite;}
+@keyframes flameF{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+.smoke{position:absolute; left:50%; transform:translateX(-50%); top:-20px; animation: smokeUp 3s ease-out forwards;}
+.smoke div{width:12px; height:8px; background:rgba(255,255,255,0.6); border-radius:50%; margin:4px auto;}
+@keyframes smokeUp{to{ transform:translate(-50%,-88px) scale(1.5); opacity:0 }}
+.paperWrap{z-index:3;width:92%; max-width:560px; display:flex; flex-direction:column; align-items:center; gap:10px; animation: floatSway 6s ease-in-out infinite;}
+@keyframes floatSway{0%{ transform: translateY(0px) rotate(-1deg); }25%{ transform: translateY(-4px) rotate(1deg); }50%{ transform: translateY(0px) rotate(-1deg); }75%{ transform: translateY(4px) rotate(1deg); }100%{ transform: translateY(0px) rotate(-1deg);}}
+.paper{width:100%;height:450px;background:repeating-linear-gradient(to bottom,rgba(255,255,255,0) 0px,rgba(255,255,255,0) 20px,rgba(167,208,255,0.22) 20px,rgba(167,208,255,0.22) 21px),linear-gradient(180deg,#fffefc,#fdfaf6);border-radius:8px;padding:28px 22px 22px 36px;position:relative;box-shadow: 0 8px 28px rgba(0,0,0,0.35);color:#001;font-family:"Courier New", monospace;white-space:pre-wrap;overflow:auto;transform-origin: top center; display:none;}
+.finalMsg{ z-index:3; margin-top:12px; font-size:14px; color:#fff; padding:10px 18px; border-radius:6px; animation: finalGlow 800ms ease forwards; }
+@keyframes finalGlow { 0%{ opacity:0; transform:scale(.96); filter:blur(1px) } 100%{ opacity:1; transform:scale(1); text-shadow:0 0 12px rgba(255,100,140,0.9) } }
+.emoji-bg{position:fixed; inset:0; pointer-events:none; z-index:0;}
+.emoji{position:absolute; font-size:20px; opacity:0.9; transform-origin:center; animation: emoFloat linear infinite;}
+@keyframes emoFloat{0%{transform: translateY(0)}100%{transform: translateY(-80vh) rotate(60deg); opacity:0;}}
+</style>
+</head>
+<body>
+
+<div class="emoji-bg" id="emojiBg"></div>
+
+<div class="center">
+<h1 id="intro" class="typewriter-glow">Happy Birthday My Dearest</h1>
+<button id="enterBtn">Blow Candles 🎂</button>
+
+<div class="cake">
+  <div class="tier bottom"></div>
+  <div class="tier middle"></div>
+  <div class="tier top"></div>
+  <div class="candle" style="left:20px"><div class="flame"></div></div>
+  <div class="candle" style="left:50px"><div class="flame"></div></div>
+  <div class="candle" style="left:80px"><div class="flame"></div></div>
+</div>
+
+<div class="paperWrap">
+  <div class="paper" id="letter"></div>
+</div>
+
+</div>
+
+<script>
+// Floating emojis
+const emojis = ["🎉","🎈","✨","💖","🎁"];
+for(let i=0;i<10;i++){
+  let e = document.createElement("div");
+  e.className="emoji";
+  e.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left=Math.random()*90+"vw";
+  e.style.top=Math.random()*90+"vh";
+  e.style.animationDuration=(5+Math.random()*5)+"s";
+  document.getElementById("emojiBg").appendChild(e);
+}
+
+// Typewriter for letter
+const letterText = `My dear Samin, 💖
+My baby, my pookie, my honey, my darling 🎈 Happiest Birthday to you. 🎉
+Just like this birthday I wanna be with you in all your future birthdays. My piece of heart I wish you success in life (of course with me). 💌
+I wanna be with you for the rest of my life. This is just a small gift from me. You deserve everything. You deserve the whole world. 🌟
+I want you to be my Mehram, my husband, the father of my children. I want to be with you for eternity(threat). 💕
+I’m so glad you were born. You are a star. ✨
+Thank you for being such an amazing person.Thank you for being kind and empathetic. Thank you for being you. Thank you for loving me. Thank you for being Samin. ❤️
+I love you my Darling.
+And again.
+Many many Happy Returns of The Day 🎂`;
+
+const letterDiv = document.getElementById("letter");
+function typeWriter(text, element, i=0){
+  if(i<text.length){
+    element.style.display="block";
+    element.innerHTML+=text.charAt(i);
+    setTimeout(()=>typeWriter(text,element,i+1),50);
+  }
+}
+
+// Blow candles
+document.getElementById("enterBtn").onclick = function(){
+  // hide flames
+  document.querySelectorAll(".flame").forEach(f=>f.style.display="none");
+  // show smoke
+  document.querySelectorAll(".candle").forEach(c=>{
+    let s = document.createElement("div"); s.className="smoke"; s.innerHTML="<div></div>";
+    c.appendChild(s);
+  });
+  // Confetti effect
+  for(let i=0;i<100;i++){
+    let conf = document.createElement("div");
+    conf.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    conf.style.position="fixed";
+    conf.style.left=Math.random()*100+"vw";
+    conf.style.top="-5vh";
+    conf.style.fontSize=(10+Math.random()*20)+"px";
+    conf.style.transition="top 2s ease-out";
+    document.body.appendChild(conf);
+    setTimeout(()=>{conf.style.top="100vh"; setTimeout(()=>conf.remove(),2000);},10);
+  }
+  // Show letter
+  typeWriter(letterText,letterDiv);
+}
+</script>
+
+</body>
+</html>
